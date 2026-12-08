@@ -1,4 +1,4 @@
-# ColabSpace — PoC (v0.1)
+# ColabSpace
 
 ColabSpace is a self-hostable, AI-assisted collaboration platform for software development teams, providing project-scoped discussions, task coordination, activity timelines, read-only GitHub webhook tracking, and assistive AI insights.
 
