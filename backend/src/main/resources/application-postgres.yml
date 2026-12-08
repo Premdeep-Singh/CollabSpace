@@ -1,0 +1,6 @@
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/colabspace}
+    username: ${SPRING_DATASOURCE_USERNAME:colabspace}
+    password: ${SPRING_DATASOURCE_PASSWORD:colabspace_dev_password}
+    driver-class-name: org.postgresql.Driver

@@ -1,0 +1,37 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: colabspace
+  profiles:
+    default: local
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+colabspace:
+  security:
+    jwt-secret: ${COLABSPACE_JWT_SECRET:colabspace-poc-dev-jwt-secret-key-change-in-prod-2026}
+    jwt-expiration-ms: ${COLABSPACE_JWT_EXPIRATION_MS:86400000}
+    cors-allowed-origins: ${COLABSPACE_CORS_ORIGINS:http://localhost:5173,http://localhost:3000,http://localhost:80}
+  ai:
+    base-url: ${COLABSPACE_AI_BASE_URL:https://api.openai.com/v1}
+    api-key: ${COLABSPACE_AI_API_KEY:}
+    model: ${COLABSPACE_AI_MODEL:gpt-4o-mini}
+    timeout-seconds: 30
+  seed:
+    enabled: ${COLABSPACE_SEED_ENABLED:false}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
